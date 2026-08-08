@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Hirundo — a vector game about swallows over a summer city.">
+<title>Hirundo — Swallows</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 20 L16 8 L20 14 L28 10 L18 22 L14 17 Z' fill='%231b1830'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<button id="btn-pause" aria-label="Pause"><span></span><span></span></button>
+
+<button id="btn-form" hidden>
+  <svg viewBox="0 0 34 20" aria-hidden="true"><g id="form-glyph"></g></svg>
+  <span id="form-name">Foraging</span>
+</button>
+
+<div id="overlay">
+
+  <!-- MENU -->
+  <section class="screen" id="screen-menu">
+    <h1 class="title" data-i18n="gameTitle">HIRUNDO</h1>
+    <p class="sub" data-i18n="gameSub">a summer of swallows</p>
+    <div class="mark"></div>
+    <p class="tip" data-i18n="tipMove"></p>
+    <p class="tip" data-i18n="tipJoin"></p>
+    <div class="row">
+      <button class="btn primary" id="btn-play" data-i18n="play">Fly</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btn-settings" data-i18n="settings">Settings</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen hidden" id="screen-settings">
+    <h2 class="h2" data-i18n="settings">Settings</h2>
+    <div class="panel">
+      <div class="setting">
+        <span class="label" data-i18n="sound">Sound</span>
+        <button class="btn" id="btn-sound"><span id="sound-val">On</span></button>
+      </div>
+      <div>
+        <span class="label" data-i18n="language">Language</span>
+        <div id="lang-grid"></div>
+      </div>
+    </div>
+    <button class="btn ghost" id="btn-back" data-i18n="back">Back</button>
+  </section>
+
+  <!-- PAUSE -->
+  <section class="screen hidden" id="screen-pause">
+    <h2 class="h2" data-i18n="paused">Paused</h2>
+    <div class="mark"></div>
+    <div class="row">
+      <button class="btn primary" id="btn-resume" data-i18n="resume">Resume</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btn-settings-pause" data-i18n="settings">Settings</button>
+      <button class="btn ghost" id="btn-restart-pause" data-i18n="restart">Start over</button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section class="screen hidden" id="screen-over">
+    <h2 class="h2" data-i18n="gameOver">The flock has landed</h2>
+    <p class="cause"><span class="label" data-i18n="cause">Cause</span> <span id="death-cause"></span></p>
+    <span class="label" data-i18n="finalScore">Final score</span>
+    <p class="score-big" id="final-score">0</p>
+    <div class="score-row">
+      <span class="score-side"><span data-i18n="best">Best</span> · <span id="best-score">0</span></span>
+    </div>
+    <p id="new-best" class="hidden" data-i18n="newBest">New best!</p>
+    <div class="mark"></div>
+    <div class="row">
+      <button class="btn primary" id="btn-restart" data-i18n="restart">Start over</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btn-menu" data-i18n="menu">Menu</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/city.js"></script>
+<script src="js/flock.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
